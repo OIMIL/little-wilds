@@ -1,0 +1,19 @@
+{
+  "name": "little-wilds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twelve interactive hand-drawn-style 3D miniature worlds, built with Three.js.",
+  "type": "module",
+  "license": "MIT",
+  "author": "OIMIL",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build-site.mjs",
+    "export:offline": "node scripts/export-offline.mjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.10" }
+}

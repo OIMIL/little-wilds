@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e8eddf">
+  <title>小小旷野 · 十二处风景，一日光阴</title>
+  <link rel="stylesheet" href="/src/collection.css">
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="world" aria-label="小小旷野，可旋转的三维微缩场景收藏">
+  <div id="canvas-host"></div>
+  <button id="quality-toggle" class="quality-toggle" title="画面与笔触" aria-label="全局画质设置" aria-expanded="false" aria-controls="quality-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg></button>
+  <section id="quality-panel" class="quality-panel" aria-label="全局画质设置" hidden>
+    <div class="quality-heading"><strong>画面与笔触</strong><span>应用于所有场景</span></div>
+    <p class="quality-adaptation">描边随屏幕与缩放自动适配</p>
+    <label>手绘描边粗细<output data-quality-value="inkWidth">1.00×</output><input aria-label="手绘描边粗细" data-quality="inkWidth" type="range" min="0" max="5" step=".05" value="1"></label>
+    <fieldset class="ink-levels"><legend>描边层级</legend><div class="ink-level-buttons" role="group" aria-label="描边层级"><button data-ink-detail="1" aria-pressed="false">1 主体</button><button data-ink-detail="2" aria-pressed="true">2 结构</button><button data-ink-detail="3" aria-pressed="false">3 局部</button></div></fieldset>
+    <label>色彩饱和度<output data-quality-value="saturation">1.00×</output><input aria-label="色彩饱和度" data-quality="saturation" type="range" min=".65" max="1.4" step=".05" value="1"></label>
+    <label>明暗对比<output data-quality-value="contrast">1.00×</output><input aria-label="明暗对比" data-quality="contrast" type="range" min=".8" max="1.3" step=".05" value="1"></label>
+    <label>纸面颗粒<output data-quality-value="grain">1.00×</output><input aria-label="纸面颗粒" data-quality="grain" type="range" min="0" max="2" step=".1" value="1"></label>
+    <label class="quality-select">渲染清晰度<select data-quality="resolution"><option value="0" selected>自动 · 按设备</option><option value="1">标准 · 1×</option><option value="1.5">精细 · 1.5×</option><option value="2">高清 · 2×</option></select></label>
+    <label class="quality-select">阴影精细度<select data-quality="shadows"><option value="0">关闭</option><option value="1024">标准</option><option value="2048" selected>精细</option><option value="4096">超精细</option></select></label>
+    <button id="quality-reset">恢复默认</button><p id="quality-feedback" class="sr-only" aria-live="polite"></p>
+  </section>
+  <header class="masthead"><a href="/" class="wordmark"><span class="brand-mark">✳</span><span>小小旷野<small>LITTLE WILDS</small></span></a><span class="edition">十二处风景，一日光阴 <b>VOL. 01</b></span></header>
+  <section class="scene-intro" aria-labelledby="scene-title">
+    <p class="eyebrow">A COLLECTION OF LITTLE WORLDS</p>
+    <h1 id="scene-title">风栖草原</h1>
+    <p class="description" id="scene-description">风走过山坡，<br>羊群把日子过成云朵。</p>
+  </section>
+  <aside class="sidebar" aria-label="场景列表">
+    <nav class="scene-nav" aria-label="选择独立小场景">
+      <button data-scene="meadow" aria-pressed="true"><span class="scene-number">01</span><span class="scene-symbol"><svg data-icon="windmill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 21 1.6-10h4.8L16 21ZM11 21v-4h2v4M12 8V3m0 5 5-2V2l-5 2M12 8h5l3 3-4 1-4-4M12 8v5l-3 4-2-4 5-5M12 8H7L3 5l4-2 5 5"/><circle cx="12" cy="8" r="1"/></svg></span><span>风栖草原<small>THE MEADOW</small></span><span class="nav-dot"></span></button>
+      <button data-scene="forest" aria-pressed="false"><span class="scene-number">02</span><span class="scene-symbol"><svg data-icon="spruce" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2-5 6h3l-5 6h4l-5 5h16l-5-5h4l-5-6h3ZM12 19v3M4 22h16"/></svg></span><span>雾杉木屋<small>THE WOODLAND</small></span><span class="nav-dot"></span></button>
+      <button data-scene="village" aria-pressed="false"><span class="scene-number">03</span><span class="scene-symbol"><svg data-icon="clocktower" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 22V8h10v14M5 8l7-6 7 6ZM10 22v-4h4v4M12 11v2l1.5 1"/><circle cx="12" cy="13" r="3.2"/></svg></span><span>坡上钟声<small>THE HILLSIDE</small></span><span class="nav-dot"></span></button>
+      <button data-scene="snow" aria-pressed="false"><span class="scene-number">04</span><span class="scene-symbol"><svg data-icon="alpine" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 20 8-16 5 10 3-6 5 12ZM6.5 11l3.5 1.5 2-2M15 14l3 2 2-2M3 23c3-1.5 5 1 8 0s5 1 9 0"/></svg></span><span>雪线来信<small>THE ALPINE LAKE</small></span><span class="nav-dot"></span></button>
+      <button data-scene="coast" aria-pressed="false"><span class="scene-number">05</span><span class="scene-symbol"><svg data-icon="lighthouse" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 19 1.8-11h4.4L16 19M8 8h8V4H8ZM7 4l5-2 5 2M9.2 12h5.6M4 6H2m18 0h2M10.5 19v-3h3v3M2 21c3-2 5 2 8 0s5 2 8 0 3 0 4 0"/></svg></span><span>白崖听海<small>THE WHITE CLIFFS</small></span><span class="nav-dot"></span></button>
+      <button data-scene="harbor" aria-pressed="false"><span class="scene-number">06</span><span class="scene-symbol"><svg data-icon="gantry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21V5h12v16M1 21h5m7 0h5M3 8h19M8 5V2l10 6M20 8v6m-2 0h4v4h-4ZM7 21v-8h5v8M7 17h5"/></svg></span><span>远帆货港<small>THE HARBOR</small></span><span class="nav-dot"></span></button>
+      <button data-scene="whitehills" aria-pressed="false"><span class="scene-number">07</span><span class="scene-symbol"><svg data-icon="hill-cottage" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 17V9l6-5 6 5v8M4 10l8-7 8 7M10 17v-5h4v5M16 6V3h2v5M2 19c4-4 6 1 10-1s7-1 10 2M2 23c4-3 7 1 11-1s6-1 9 1"/></svg></span><span>白墙丘居<small>THE WHITE HILLS</small></span><span class="nav-dot"></span></button>
+      <button data-scene="fishing" aria-pressed="false"><span class="scene-number">08</span><span class="scene-symbol"><svg data-icon="fishing-boat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 14h18l-3 5H7ZM8 14V9h7v5M12 9V3m0 1h5l-2 3h-3M2 22c3-2 4 1 7 0s4 1 7 0 4 1 6 0M17 10l3 2"/></svg></span><span>渔火小岛<small>THE FISHING ISLAND</small></span><span class="nav-dot"></span></button>
+      <button data-scene="bridge" aria-pressed="false"><span class="scene-number">09</span><span class="scene-symbol"><svg data-icon="suspension-bridge" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 20V4h2v16M16 20V4h2v16M2 17h20M2 16l5-9c3 8 7 8 10 0l5 9M4 13v4m6-4v4m2-3v3m2-4v4m6-4v4M4 21h6m4 0h6"/></svg></span><span>海峡长虹<small>THE STRAIT BRIDGE</small></span><span class="nav-dot"></span></button>
+      <button data-scene="railway" aria-pressed="false"><span class="scene-number">10</span><span class="scene-symbol"><svg data-icon="valley-train" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16V7h7v9m0-5h8l2 5H3m3-9V3h3v4m4 4V7h4v4M5 20l-2 3m16-3 2 3M3 23h18M5 5h5M4 11h7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span>山谷慢车<small>THE VALLEY RAILWAY</small></span><span class="nav-dot"></span></button>
+      <button data-scene="oasis" aria-pressed="false" title="沙漠绿洲 · 快捷键 O"><span class="scene-number">11</span><span class="scene-symbol"><svg data-icon="date-palm-oasis" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 19c1-4 2-8 1-13M12 6C8 2 4 3 2 7c4-2 7-2 10-1Zm0 0c2-5 7-5 10-2-4-1-7 0-10 2Zm0 0c-3 0-6 3-6 7 2-3 4-5 6-7Zm0 0c4-1 8 2 9 6-3-3-5-4-9-6ZM3 20c3-2 5 1 8 0s5 1 10 0M4 23h16"/></svg></span><span>沙漠绿洲<small>THE DESERT OASIS</small></span><span class="nav-dot"></span></button>
+      <button data-scene="tibet" aria-pressed="false" title="雪岭藏居 · 快捷键 T"><span class="scene-number">12</span><span class="scene-symbol"><svg data-icon="tibetan-hamlet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21V11h10v10M2 11h12V8H2Zm3-3V5h6v3M6 21v-5h4v5M4 13h3m3 0h2M15 21V10h6v11m-7-11h8V7h-8Zm3-3V4h2v3M17 13h2M1 23h22M4 3l3-1 5 2 5-2 5 1"/></svg></span><span>雪岭藏居<small>THE TIBETAN HAMLET</small></span><span class="nav-dot"></span></button>
+    </nav>
+  </aside>
+  <div class="scene-stamp"><span id="scene-index">01 / 12</span><span id="weather-label">正午 · 微风</span></div>
+  <div class="sheep-label" id="sheep-label" hidden><span id="sheep-name"></span><small id="sheep-state"></small></div>
+  <div class="loading stage-feedback" id="loading" role="status" aria-live="polite"><div class="loading-card"><span class="loading-spinner" aria-hidden="true"></span><span data-loading-label>正在收集风景…</span></div></div>
+  <div class="global-loading" id="global-loading" role="status" aria-live="polite" hidden><div class="loading-card"><span class="loading-spinner" aria-hidden="true"></span><span data-loading-label>正在调整描边…</span></div></div>
+  <div class="loading-error stage-feedback" id="loading-error" role="alert" hidden><div class="loading-card"><span data-error-label>风景暂未加载成功，请重试。</span><button>重新加载</button></div></div>
+  <div class="bottom-ui">
+    <div class="hints"><span>↔ &nbsp;单指 / 拖动旋转</span><span>⌁ &nbsp;双指 / 滚轮缩放</span><span>✥ &nbsp;双指平移</span><span id="animation-hint">风车与草浪 · 羊群归圈</span></div>
+    <section class="control-panel" aria-label="时间与环境设置">
+      <div class="time-control control-card">
+        <div class="time-heading"><span>这一刻的光</span><output id="clock" for="time">12:00</output></div>
+        <div class="time-presets" aria-label="选择时间"><button data-hour="6.5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14h14M5 11a5 5 0 0 1 10 0M10 2v2M3 5l2 2m10 0 2-2M5 17h10"/></svg><span>清晨</span></button><button data-hour="12" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1.5 1.5m9 9L16 16M4 16l1.5-1.5m9-9L16 4"/></svg><span>正午</span></button><button data-hour="17.5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 11h16M5 11a5 5 0 0 1 10 0M10 2v2M4 15h12M6 18h8"/></svg><span>黄昏</span></button><button data-hour="22"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3a7.3 7.3 0 1 0 8.5 9Z"/></svg><span>夜晚</span></button></div>
+        <input id="time" type="range" min="0" max="24" step="0.05" value="12" aria-label="一天中的时间">
+      </div>
+      <div class="wind-control control-card">
+        <div class="time-heading"><label for="wind">风的力度</label><output id="wind-value" for="wind">微风</output></div>
+        <div class="time-presets wind-presets" role="group" aria-label="选择风速">
+          <button data-wind="0" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h14M5 12h10"/></svg><span>无风</span></button>
+          <button data-wind="18" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8h10a3 3 0 1 0-3-3M4 12h9"/></svg><span>轻风</span></button>
+          <button data-wind="72" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h11a3 3 0 1 0-3-3M3 11h12a2 2 0 1 1-2 2M2 15h6"/></svg><span>和风</span></button>
+          <button data-wind="100" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 6h12a2 2 0 1 0-2-2M2 10h14a2 2 0 1 1-2 2M1 14h9a2 2 0 1 1-2 2"/></svg><span>强风</span></button>
+        </div>
+        <input id="wind" type="range" min="0" max="100" value="38" aria-label="风力">
+      </div>
+      <div class="scene-actions control-card" role="group" aria-label="动画与视角">
+        <button id="pause" class="icon-button" title="暂停 / 继续动画" aria-label="暂停动画" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="pause-glyph"><path d="M9 5v14M15 5v14"/></g><path class="play-glyph" d="m8 5 11 7-11 7Z"/></svg><span id="pause-icon" class="sr-only">Ⅱ</span><span id="pause-text" class="sr-only">暂停</span></button>
+        <button id="reset" class="icon-button" title="重置视角" aria-label="重置视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 0 5M4 4v6h6"/></svg><span class="sr-only">归位</span></button>
+      </div>
+    </section>
+  </div>
+  <footer><span>SMALL WORLDS, WANDERING LIGHT.</span><span>把一小块世界，留在这里。</span></footer>
+  <div hidden><button id="day-toggle"><span id="day-icon"></span><span id="day-text"></span></button></div>
+  <p id="status" class="sr-only" aria-live="polite"></p>
+</main>
+<script type="module" src="/src/collection-startup.js"></script>
+</body>
+</html>
